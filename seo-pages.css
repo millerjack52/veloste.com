@@ -179,96 +179,6 @@ main {
    The pill mirrors the homepage SiteNav; /nav.js flips it to the
    light variant while a white section is underneath it.
    ============================================================ */
-.pill-nav {
-  position: fixed;
-  top: max(16px, calc(env(safe-area-inset-top, 0px) + 10px));
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 30;
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  padding: 5px;
-  border-radius: var(--radius-pill);
-  background: var(--glass-bg);
-  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
-  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-  transition: background-color 260ms ease, box-shadow 260ms ease;
-}
-
-.pill-nav__brand {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-pill);
-  transition: background-color 260ms ease;
-}
-
-.pill-nav__brand img {
-  filter: grayscale(1) brightness(4);
-  transition: filter 260ms ease;
-}
-
-.pill-nav__brand:hover,
-.pill-nav__brand:focus-visible {
-  background: rgba(255, 255, 255, 0.09);
-  outline: none;
-}
-
-.pill-nav__link {
-  padding: 9px 18px;
-  border-radius: var(--radius-pill);
-  font-family: "Dream Orphans", sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-decoration: none;
-  text-transform: uppercase;
-  color: var(--ink-dim);
-  transition: background-color 260ms ease, color 260ms ease;
-}
-
-.pill-nav__link:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.09);
-}
-
-.pill-nav__link:focus-visible {
-  outline: 1px solid rgba(255, 255, 255, 0.65);
-  outline-offset: 2px;
-  color: #fff;
-}
-
-/* Light variant — matches html.veloste-light .site-nav on the homepage */
-.pill-nav--light {
-  background: rgba(0, 0, 0, 0.045);
-  box-shadow: none;
-}
-
-.pill-nav--light .pill-nav__brand img {
-  filter: grayscale(1) brightness(0);
-}
-
-.pill-nav--light .pill-nav__brand:hover,
-.pill-nav--light .pill-nav__brand:focus-visible {
-  background: rgba(0, 0, 0, 0.07);
-}
-
-.pill-nav--light .pill-nav__link {
-  color: rgba(0, 0, 0, 0.62);
-}
-
-.pill-nav--light .pill-nav__link:hover {
-  color: #000;
-  background: rgba(0, 0, 0, 0.07);
-}
-
-.pill-nav--light .pill-nav__link:focus-visible {
-  outline-color: rgba(0, 0, 0, 0.6);
-  color: #000;
-}
-
 .brand {
   display: inline-flex;
   align-items: center;
@@ -300,9 +210,6 @@ main {
   font-size: clamp(1.05rem, 1.55vw, 1.35rem);
 }
 
-.eyebrow,
-.brief-label,
-.card-number,
 .process-number {
   color: var(--ink-faint);
   font-family: var(--font-mono);
@@ -476,7 +383,7 @@ main {
   align-items: center;
 }
 
-.work-copy > p:not(.eyebrow) {
+.work-copy > p {
   max-width: 58ch;
   font-size: 1.05rem;
 }
@@ -901,15 +808,10 @@ main {
   scroll-snap-align: end;
 }
 
-/* Hash targets are the section headings, which sit one block
-   padding plus one eyebrow (0.72rem x 1.45 line-height + 1em margin)
-   below the section's top edge. Offsetting the anchor by that same
-   amount makes a fragment navigation land on the section's rest
-   position instead of a few pixels past it, where a tall section's
-   covering range would otherwise let it settle. */
+/* Align heading anchors with the start of the section. */
 .section h2[id],
 .contact-section h2[id] {
-  scroll-margin-top: calc(var(--snap-pad) + 1.764rem);
+  scroll-margin-top: var(--snap-pad);
 }
 
 /* Set by /nav.js on blocks taller than the snapport: no snap area, so
@@ -1105,11 +1007,6 @@ html.case-study .contact-section h2 {
   align-items: start;
   padding-bottom: 20px;
   border-bottom: 1px solid rgba(0, 0, 0, 0.18);
-}
-
-.brief-output .brief-label {
-  margin-bottom: 9px;
-  color: rgba(0, 0, 0, 0.55);
 }
 
 .brief-output h3 {
@@ -1320,13 +1217,6 @@ html.case-study .contact-section h2 {
   }
 }
 
-@media (max-width: 480px) {
-  .pill-nav__link {
-    padding: 8px 13px;
-    font-size: 10px;
-    letter-spacing: 0.12em;
-  }
-}
 
 /* Entrance motion — the homepage's work-rise, on arrival only */
 @keyframes rise {
@@ -1392,3 +1282,15 @@ html.case-study .contact-section h2 {
 .form-consent a {
   color: var(--ink);
 }
+
+.service-hero {
+  min-height: auto;
+  align-items: center;
+  padding-block: clamp(94px, 15vh, 144px) clamp(44px, 8vh, 84px);
+}
+.service-hero > * { animation: none; }
+.service-hero h1 { max-width: 14ch; font-size: clamp(3.2rem, 7vw, 7rem); }
+.work-images img { height: auto; }
+.related-work { margin-top: 12px; font-size: 0.94rem; }
+.related-work a { text-decoration: underline; text-underline-offset: 3px; }
+.contact-form[hidden] { display: none; }

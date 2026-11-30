@@ -2,30 +2,38 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.veloste.com/</loc>
-    <lastmod>2026-09-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
-    <loc>https://www.veloste.com/web-developer-calgary/</loc>
-    <lastmod>2026-07-30</lastmod>
+    <loc>https://www.veloste.com/web-developer-brisbane/</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://www.veloste.com/case-studies/juniper-hotel/</loc>
-    <lastmod>2026-07-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://www.veloste.com/case-studies/golden-electrical/</loc>
-    <lastmod>2026-09-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://www.veloste.com/case-studies/veloste/</loc>
-    <lastmod>2026-09-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
-    <loc>https://www.veloste.com/resources/website-brief-calgary/</loc>
-    <lastmod>2026-07-30</lastmod>
+    <loc>https://www.veloste.com/resources/website-brief-brisbane/</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://www.veloste.com/privacy/</loc>
-    <lastmod>2026-09-08</lastmod>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.veloste.com/terms/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.veloste.com/accessibility/</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
 </urlset>
