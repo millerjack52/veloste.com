@@ -1,0 +1,40 @@
+/* Long policies need predictable reading order and free scrolling. */
+html:has(.legal-page) {
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+}
+.legal-page .landing-hero,
+.legal-page .section {
+  min-height: auto;
+  scroll-snap-align: none;
+  scroll-snap-stop: normal;
+}
+.legal-page .landing-hero {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.legal-page .landing-hero h1 {
+  max-width: 18ch;
+  margin: 0;
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  overflow-wrap: break-word;
+}
+.legal-page .hero-lede {
+  margin: 0;
+}
+.legal-page .section {
+  padding-block: clamp(32px, 5vw, 72px);
+}
+.legal-page .prose {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.legal-page .prose a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.legal-page a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}

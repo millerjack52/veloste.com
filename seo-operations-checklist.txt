@@ -12,7 +12,7 @@ Structured data (site)
 Google Business Profile (GBP)
 - Keep business name, phone, and website URL identical to veloste.com and schema markup.
 - Primary categories: choose the closest fit (e.g. Website designer); add secondary categories only if accurate.
-- Service area: match priority cities (Calgary, Edmonton, Red Deer) and broader regions as you actually serve them.
+- Service area: match priority cities (Brisbane) and broader regions as you actually serve them.
 - Upload current photos (team, work, logo); post short updates monthly when possible.
 - Enable messaging if you can respond quickly; set hours to match how you operate (including “by appointment” if applicable).
 - Reviews: after successful deliveries, ask satisfied clients for a Google review in your own words; reply to every review professionally.

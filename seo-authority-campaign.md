@@ -1,6 +1,6 @@
 # Veloste Calgary authority campaign
 
-Updated: July 30, 2026
+Historical Calgary campaign, July 30, 2026. The current service page is [Brisbane web development](https://www.veloste.com/web-developer-brisbane/).
 
 ## Objective and baseline
 

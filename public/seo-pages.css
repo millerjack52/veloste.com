@@ -47,9 +47,30 @@
   box-sizing: border-box;
 }
 
+/* Page flow tokens — the About pane's numbers (see the "Page flow"
+   block near the end of this file). */
+:root {
+  --snap-top: max(12vh, calc(env(safe-area-inset-top, 0px) + 84px));
+  --snap-block: min(86vh, 940px);
+  --snap-gap: clamp(96px, 18vh, 190px);
+  --snap-pad: clamp(56px, 9vh, 110px);
+}
+
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 92px;
+  scroll-snap-type: y proximity;
+  scroll-padding-top: var(--snap-top);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(128, 128, 128, 0.55) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.5);
+  border-radius: 999px;
 }
 
 body {
@@ -158,96 +179,6 @@ main {
    The pill mirrors the homepage SiteNav; /nav.js flips it to the
    light variant while a white section is underneath it.
    ============================================================ */
-.pill-nav {
-  position: fixed;
-  top: max(16px, calc(env(safe-area-inset-top, 0px) + 10px));
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 30;
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  padding: 5px;
-  border-radius: var(--radius-pill);
-  background: var(--glass-bg);
-  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
-  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-  transition: background-color 260ms ease, box-shadow 260ms ease;
-}
-
-.pill-nav__brand {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-pill);
-  transition: background-color 260ms ease;
-}
-
-.pill-nav__brand img {
-  filter: grayscale(1) brightness(4);
-  transition: filter 260ms ease;
-}
-
-.pill-nav__brand:hover,
-.pill-nav__brand:focus-visible {
-  background: rgba(255, 255, 255, 0.09);
-  outline: none;
-}
-
-.pill-nav__link {
-  padding: 9px 18px;
-  border-radius: var(--radius-pill);
-  font-family: "Dream Orphans", sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-decoration: none;
-  text-transform: uppercase;
-  color: var(--ink-dim);
-  transition: background-color 260ms ease, color 260ms ease;
-}
-
-.pill-nav__link:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.09);
-}
-
-.pill-nav__link:focus-visible {
-  outline: 1px solid rgba(255, 255, 255, 0.65);
-  outline-offset: 2px;
-  color: #fff;
-}
-
-/* Light variant — matches html.veloste-light .site-nav on the homepage */
-.pill-nav--light {
-  background: rgba(0, 0, 0, 0.045);
-  box-shadow: none;
-}
-
-.pill-nav--light .pill-nav__brand img {
-  filter: grayscale(1) brightness(0);
-}
-
-.pill-nav--light .pill-nav__brand:hover,
-.pill-nav--light .pill-nav__brand:focus-visible {
-  background: rgba(0, 0, 0, 0.07);
-}
-
-.pill-nav--light .pill-nav__link {
-  color: rgba(0, 0, 0, 0.62);
-}
-
-.pill-nav--light .pill-nav__link:hover {
-  color: #000;
-  background: rgba(0, 0, 0, 0.07);
-}
-
-.pill-nav--light .pill-nav__link:focus-visible {
-  outline-color: rgba(0, 0, 0, 0.6);
-  color: #000;
-}
-
 .brand {
   display: inline-flex;
   align-items: center;
@@ -279,9 +210,6 @@ main {
   font-size: clamp(1.05rem, 1.55vw, 1.35rem);
 }
 
-.eyebrow,
-.brief-label,
-.card-number,
 .process-number {
   color: var(--ink-faint);
   font-family: var(--font-mono);
@@ -384,7 +312,6 @@ main {
 }
 
 .section {
-  padding: clamp(90px, 14vw, 180px) 0;
   border-bottom: 1px solid var(--line);
 }
 
@@ -456,7 +383,7 @@ main {
   align-items: center;
 }
 
-.work-copy > p:not(.eyebrow) {
+.work-copy > p {
   max-width: 58ch;
   font-size: 1.05rem;
 }
@@ -621,7 +548,6 @@ main {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
   gap: clamp(40px, 8vw, 120px);
-  padding: clamp(100px, 16vw, 210px) 0;
   border-bottom: 1px solid var(--line);
 }
 
@@ -831,49 +757,86 @@ main {
 }
 
 /* ============================================================
-   Case-study flow — the About pane's scroll formula on a full
-   page: proximity snap, near-viewport blocks with the content
-   vertically centred, and About-scale section titles. Opt in
-   with class="case-snap" on the page's <html> element. The
-   global scroll-padding-top keeps snapped blocks clear of the
-   pill nav.
-   ============================================================ */
-html.case-snap {
-  scroll-snap-type: y proximity;
-}
+   Page flow — the About pane's scroll formula on a full page.
 
-html.case-snap .case-hero,
-html.case-snap .section,
-html.case-snap .contact-section {
+   The document itself is the scroll container: keyboard paging,
+   scroll restoration, find-in-page and the mobile URL bar keep
+   their native behaviour, and the snap engine is the same one an
+   inner scroller would use (proximity = one third of the snapport).
+
+   Each .section is an About block: a min(86vh, 940px) area with the
+   content vertically centred, snapped to start under the pill nav
+   (--snap-top), followed by an 18vh breathing gap. The gap is folded
+   into the block's bottom padding so the white band stays
+   continuous, and excluded from the snap area with a negative
+   scroll-margin, so a short section rests exactly where an About
+   block would.
+
+   A block whose content outgrows the snapport cannot be a slide. Any
+   snap area on it only adds tug points (Chrome pages an oversized
+   area in snapport-sized steps and also snaps to its end edge), so
+   /nav.js measures every block and marks the tall ones .snap-through,
+   which removes their snap area entirely: the reader scrolls them
+   freely and snapping resumes at the next block that fits, exactly
+   where the About pane's gap would hand over to the next slide.
+   ============================================================ */
+.landing-hero,
+.case-hero {
   scroll-snap-align: start;
 }
 
-html.case-snap .section {
+.section {
   display: grid;
   align-content: center;
-  min-height: min(86vh, 940px);
-  padding: clamp(56px, 9vh, 110px) 0;
+  min-height: calc(var(--snap-block) + var(--snap-gap));
+  padding: var(--snap-pad) 0 calc(var(--snap-gap) + var(--snap-pad));
+  scroll-snap-align: start;
+  scroll-margin-bottom: calc(-1 * var(--snap-gap));
 }
 
-html.case-snap .contact-section {
+.contact-section {
   align-content: center;
-  min-height: min(80vh, 880px);
+  min-height: var(--snap-block);
+  padding: var(--snap-pad) 0;
+  scroll-snap-align: start;
 }
 
-html.case-snap .section h2,
-html.case-snap .contact-section h2 {
+/* The footer sits past the last block's rest position; give the
+   page bottom its own snap position so End (and one more notch)
+   can reveal it instead of springing back. */
+.site-footer {
+  scroll-snap-align: end;
+}
+
+/* Align heading anchors with the start of the section. */
+.section h2[id],
+.contact-section h2[id] {
+  scroll-margin-top: var(--snap-pad);
+}
+
+/* Set by /nav.js on blocks taller than the snapport: no snap area, so
+   nothing inside them can pull the page while it is being read. */
+.snap-through {
+  scroll-snap-align: none;
+}
+
+/* Case-study pages carry About-scale section titles. Opt in with
+   class="case-study" on the page's <html> element. */
+html.case-study .section h2,
+html.case-study .contact-section h2 {
   max-width: 11.5ch;
   font-size: clamp(42px, 8.4vw, 118px);
   line-height: 0.88;
 }
 
 @media (max-width: 900px) {
-  html.case-snap .section {
-    min-height: 72vh;
+  :root {
+    --snap-block: 72vh;
+    --snap-gap: 12vh;
   }
 
-  html.case-snap .section h2,
-  html.case-snap .contact-section h2 {
+  html.case-study .section h2,
+  html.case-study .contact-section h2 {
     font-size: clamp(2.5rem, 10vw, 4.5rem);
   }
 }
@@ -1046,11 +1009,6 @@ html.case-snap .contact-section h2 {
   border-bottom: 1px solid rgba(0, 0, 0, 0.18);
 }
 
-.brief-output .brief-label {
-  margin-bottom: 9px;
-  color: rgba(0, 0, 0, 0.55);
-}
-
 .brief-output h3 {
   margin: 0;
   color: #000;
@@ -1146,6 +1104,7 @@ html.case-snap .contact-section h2 {
   }
 
   body > main .brief-builder-section {
+    min-height: 0;
     padding: 0;
     border: 0;
   }
@@ -1258,13 +1217,6 @@ html.case-snap .contact-section h2 {
   }
 }
 
-@media (max-width: 480px) {
-  .pill-nav__link {
-    padding: 8px 13px;
-    font-size: 10px;
-    letter-spacing: 0.12em;
-  }
-}
 
 /* Entrance motion — the homepage's work-rise, on arrival only */
 @keyframes rise {
@@ -1330,3 +1282,15 @@ html.case-snap .contact-section h2 {
 .form-consent a {
   color: var(--ink);
 }
+
+.service-hero {
+  min-height: auto;
+  align-items: center;
+  padding-block: clamp(94px, 15vh, 144px) clamp(44px, 8vh, 84px);
+}
+.service-hero > * { animation: none; }
+.service-hero h1 { max-width: 14ch; font-size: clamp(3.2rem, 7vw, 7rem); }
+.work-images img { height: auto; }
+.related-work { margin-top: 12px; font-size: 0.94rem; }
+.related-work a { text-decoration: underline; text-underline-offset: 3px; }
+.contact-form[hidden] { display: none; }

@@ -19,6 +19,7 @@ import SceneScrollDriver from "../components/SceneScrollDriver";
 import ScrollProgress1D from "../controls/ScrollProgress1D";
 import ScrollDebugHud from "../components/ScrollDebugHud";
 import SiteNav from "../components/SiteNav";
+import useVh from "../hooks/useVH";
 
 const workPaneImport = () => import("../components/WorkPane");
 const WorkPane = lazy(workPaneImport);
@@ -35,6 +36,15 @@ function useResponsiveMaxDpr() {
     return () => window.removeEventListener("resize", update);
   }, []);
   return maxDpr;
+}
+
+// This mounts only after the model and lighting have resolved inside Suspense.
+function SceneReady() {
+  useEffect(() => {
+    document.documentElement.classList.add("scene-ready");
+    return () => document.documentElement.classList.remove("scene-ready");
+  }, []);
+  return null;
 }
 
 const LogoSceneCanvas = React.memo(function LogoSceneCanvas({
@@ -98,6 +108,7 @@ const LogoSceneCanvas = React.memo(function LogoSceneCanvas({
             easePower={easePower}
             curvePower={curvePower}
           />
+          <SceneReady />
           <Lights />
           <group ref={groupRef} position={[0, 0, groupZ]}>
             <VelosteLogoModel rotation={[0, Math.PI * 1.5, 0]} />
@@ -119,6 +130,7 @@ const LogoSceneCanvas = React.memo(function LogoSceneCanvas({
 });
 
 const LogoScene: React.FC = () => {
+  useVh();
   const groupRef = useRef<THREE.Group>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const groupZ = 1;
@@ -151,13 +163,6 @@ const LogoScene: React.FC = () => {
   const prefetchWork = useCallback(() => {
     void workPaneImport();
   }, []);
-  const workToContact = useCallback(() => {
-    setWorkOpen(false);
-    window.dispatchEvent(
-      new CustomEvent("veloste:setProgress", { detail: { p: 1 } }),
-    );
-  }, []);
-
   useEffect(() => {
     const onLeft = (e: Event) => {
       const active = (e as CustomEvent<{ active: boolean }>).detail.active;
@@ -209,10 +214,10 @@ const LogoScene: React.FC = () => {
         leftInteractive={leftInteractive}
         rightInteractive={rightInteractive}
       />
-      <SiteNav onOpenWork={openWork} onPrefetchWork={prefetchWork} />
+      <SiteNav onOpenWork={openWork} onCloseWork={closeWork} onPrefetchWork={prefetchWork} />
       {workOpen && (
         <Suspense fallback={null}>
-          <WorkPane onClose={closeWork} onContact={workToContact} />
+          <WorkPane onClose={closeWork} />
         </Suspense>
       )}
       <ScrollDebugHud />

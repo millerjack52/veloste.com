@@ -7,7 +7,7 @@
   if (!form) return;
 
   const API_BASE = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)
-    ? "http://localhost:3001"
+    ? ""
     : "https://veloste-mailer.vercel.app";
 
   const status = form.querySelector(".form-status");
@@ -15,6 +15,7 @@
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (submit.disabled || !form.reportValidity()) return;
 
     const data = new FormData(form);
     const payload = {
@@ -31,25 +32,21 @@
     try {
       const res = await fetch(API_BASE + "/api/contact", {
         method: "POST",
+        credentials: "omit",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
 
-      if (!res.ok) {
-        let msg = "Failed to send message.";
-        try {
-          const body = await res.json();
-          if (body && body.error) {
-            msg = body.error + (body.hint ? " " + body.hint : "");
-          }
-        } catch {
-          /* non-JSON error body */
-        }
-        throw new Error(msg);
+      if (res.status === 429) {
+        throw new Error("Too many messages. Please wait before trying again.");
+      }
+      if (!res.ok || (await res.json()).ok !== true) {
+        throw new Error("Unable to send your message. Please try again.");
       }
 
       form.innerHTML =
-        '<p class="contact-success">Thanks — we’ll get back to you shortly.</p>';
+        '<p class="contact-success" role="status" tabindex="-1">Thanks — we’ll get back to you shortly.</p>';
+      form.querySelector(".contact-success").focus();
     } catch (err) {
       status.dataset.state = "error";
       status.textContent =
@@ -59,4 +56,6 @@
       submit.textContent = "Send message";
     }
   });
+  submit.disabled = false;
+  form.hidden = false;
 })();

@@ -8,12 +8,12 @@ const pages = [
   {
     path: "index.html",
     canonical: "https://www.veloste.com/",
-    title: "Veloste | Custom Web Design Studio in Calgary",
+    title: "Veloste | Custom Web Design Studio in Brisbane",
   },
   {
-    path: "web-developer-calgary/index.html",
-    canonical: "https://www.veloste.com/web-developer-calgary/",
-    title: "Web Developer Calgary | Custom Websites by Veloste",
+    path: "web-developer-brisbane/index.html",
+    canonical: "https://www.veloste.com/web-developer-brisbane/",
+    title: "Web Developer Brisbane | Custom Websites by Veloste",
     minWords: 1200,
   },
   {
@@ -35,9 +35,9 @@ const pages = [
     minWords: 650,
   },
   {
-    path: "resources/website-brief-calgary/index.html",
-    canonical: "https://www.veloste.com/resources/website-brief-calgary/",
-    title: "Free Website Brief Template for Calgary Businesses | Veloste",
+    path: "resources/website-brief-brisbane/index.html",
+    canonical: "https://www.veloste.com/resources/website-brief-brisbane/",
+    title: "Free Website Brief Template for Brisbane Businesses | Veloste",
     minWords: 900,
   },
   {
@@ -45,10 +45,30 @@ const pages = [
     canonical: "https://www.veloste.com/privacy/",
     title: "Privacy Policy | Veloste",
   },
+  {
+    path: "terms/index.html",
+    canonical: "https://www.veloste.com/terms/",
+    title: "Website Terms | Veloste",
+  },
+  {
+    path: "accessibility/index.html",
+    canonical: "https://www.veloste.com/accessibility/",
+    title: "Accessibility | Veloste",
+  },
 ];
 
 const errors = [];
 const pageDocuments = new Map();
+
+const removedPreviews = [
+  'banff-culture-collection', 'banff-preview', 'banff-preview-v3',
+  'goldenelectric-preview', 'uptown-workroom',
+];
+for (const directory of removedPreviews) {
+  if (existsSync(resolve(dist, directory))) {
+    errors.push(`Removed preview must not be published: ${directory}`);
+  }
+}
 
 function textContent(html) {
   return html
@@ -180,27 +200,27 @@ for (const page of pages) {
   }
 }
 
-const targetPath = "web-developer-calgary/index.html";
+const targetPath = "web-developer-brisbane/index.html";
 const targetHtml = pageDocuments.get(targetPath) ?? "";
-if (!targetHtml.includes('href="/resources/website-brief-calgary/"')) {
-  errors.push(`${targetPath}: must link to the Calgary website brief resource`);
+if (!targetHtml.includes('href="/resources/website-brief-brisbane/"')) {
+  errors.push(`${targetPath}: must link to the Brisbane website brief resource`);
 }
 
 for (const supportingPath of [
   "case-studies/juniper-hotel/index.html",
   "case-studies/golden-electrical/index.html",
   "case-studies/veloste/index.html",
-  "resources/website-brief-calgary/index.html",
+  "resources/website-brief-brisbane/index.html",
 ]) {
   const html = pageDocuments.get(supportingPath) ?? "";
-  if (!html.includes('href="/web-developer-calgary/"')) {
-    errors.push(`${supportingPath}: must link to the primary Calgary service page`);
+  if (!html.includes('href="/web-developer-brisbane/"')) {
+    errors.push(`${supportingPath}: must link to the primary Brisbane service page`);
   }
 }
 
 const resourceScript = resolve(
   dist,
-  "resources/website-brief-calgary/brief-builder.js",
+  "resources/website-brief-brisbane/brief-builder.js",
 );
 if (!existsSync(resourceScript)) {
   errors.push("website brief builder: missing brief-builder.js");
@@ -214,25 +234,33 @@ if (!existsSync(resourceScript)) {
 }
 
 const resourceHtml =
-  pageDocuments.get("resources/website-brief-calgary/index.html") ?? "";
+  pageDocuments.get("resources/website-brief-brisbane/index.html") ?? "";
 if (
   !resourceHtml.includes(
-    'src="/resources/website-brief-calgary/brief-builder.js"',
+    'src="/resources/website-brief-brisbane/brief-builder.js"',
   ) ||
   !resourceHtml.includes("<noscript>")
 ) {
   errors.push("website brief builder: missing script reference or no-JavaScript guidance");
 }
 
-const redirectFile = resolve(dist, "service-areas/calgary-region/index.html");
-if (existsSync(redirectFile)) {
-  const redirect = readFileSync(redirectFile, "utf8");
-  if (
-    !redirect.includes('content="noindex, follow"') ||
-    !redirect.includes('href="https://www.veloste.com/web-developer-calgary/"')
-  ) {
-    errors.push("service-area consolidation page is missing noindex or target canonical");
+for (const [oldPage, destination] of [
+  ["service-areas/calgary-region/index.html", "/web-developer-brisbane/"],
+  ["web-developer-calgary/index.html", "/web-developer-brisbane/"],
+  ["resources/website-brief-calgary/index.html", "/resources/website-brief-brisbane/"],
+]) {
+  const file = resolve(dist, oldPage);
+  const redirect = existsSync(file) ? readFileSync(file, "utf8") : "";
+  if (!redirect.includes('content="noindex, follow"') ||
+      !redirect.includes(`href="https://www.veloste.com${destination}"`) ||
+      !redirect.includes(`content="0; url=${destination}"`)) {
+    errors.push(`${oldPage}: missing redirect to ${destination}`);
   }
+}
+
+const home = pageDocuments.get("index.html") ?? "";
+if (/<link[^>]+(?:three-|drei-|r3f-|vstar\.glb)/i.test(home)) {
+  errors.push("The static homepage must not preload the optional 3D scene.");
 }
 
 const retiredProjectFiles = [

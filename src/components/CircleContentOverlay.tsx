@@ -44,11 +44,11 @@ export default function CircleContentOverlay({
         </div>
       </div>
 
-      <div className="veloste-pane veloste-pane--left">
+      <div className="veloste-pane veloste-pane--left" inert={!leftInteractive}>
         <MemoAboutPane active={leftInteractive} />
       </div>
 
-      <div className="veloste-pane veloste-pane--right">
+      <div className="veloste-pane veloste-pane--right" inert={!rightInteractive}>
         <MemoContactPane active={rightInteractive} stacked />
       </div>
     </div>

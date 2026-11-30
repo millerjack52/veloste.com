@@ -1,41 +1,17 @@
-import { lazy, Suspense } from "react";
-import "./index.css";
-import useVh from "./hooks/useVH";
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import LogoScene from "./scenes/LogoScene";
 
-const LogoScene = lazy(() => import("./scenes/LogoScene"));
-
-function App() {
-  useVh();
-
-  return (
-    <>
-      <a href="#site-main" className="skip-to-main">
-        Skip to main content
-      </a>
-      <main
-        id="site-main"
-        style={{
-          minHeight: "calc(var(--vh, 1vh) * 100)",
-          width: "100%",
-        }}
-      >
-        <Suspense
-          fallback={
-            <div
-              style={{
-                minHeight: "calc(var(--vh, 1vh) * 100)",
-                width: "100%",
-                background: "#000",
-              }}
-              aria-hidden
-            />
-          }
-        >
-          <LogoScene />
-        </Suspense>
-      </main>
-    </>
-  );
+function restoreStaticHome() {
+  document.documentElement.classList.remove("scene-ready", "veloste-light", "veloste-panel-open");
 }
 
-export default App;
+export function mountScene() {
+  const container = document.getElementById("root")!;
+  const root = createRoot(container, { onUncaughtError: restoreStaticHome });
+  container.addEventListener("webglcontextlost", () => {
+    restoreStaticHome();
+    root.unmount();
+  }, { capture: true, once: true });
+  root.render(<StrictMode><LogoScene /></StrictMode>);
+}

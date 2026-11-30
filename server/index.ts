@@ -3,14 +3,21 @@ import express from 'express';
 import cors from 'cors';
 import type { CorsOptions } from 'cors';
 import nodemailer from 'nodemailer';
-import { z, ZodError } from 'zod';
+import { z } from 'zod';
+import { rateLimit } from 'express-rate-limit';
 
 const app = express();
 const PORT = Number(process.env.PORT || 3001);
 const DEBUG_ENDPOINTS_ENABLED =
-  process.env.ENABLE_DEBUG_ENDPOINTS === 'true' || process.env.NODE_ENV !== 'production';
+  process.env.ENABLE_DEBUG_ENDPOINTS === 'true' && process.env.NODE_ENV === 'development';
 
-app.use(express.json());
+app.disable('x-powered-by');
+app.use((_req, res, next) => {
+  res.set('Cache-Control', 'no-store');
+  res.set('X-Content-Type-Options', 'nosniff');
+  next();
+});
+app.use(express.json({ limit: '32kb' }));
 
 const allowedOrigins = new Set(
   [
@@ -89,9 +96,9 @@ function escapeHtml(value: string) {
 }
 
 const schema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters'),
-  email: z.string().email('Enter a valid email'),
-  message: z.string().min(5, 'Message must be at least 5 characters'),
+  name: z.string().trim().min(1, 'Enter your name').max(100).regex(/^[^\r\n]+$/, 'Enter a single-line name'),
+  email: z.string().trim().max(254).email('Enter a valid email'),
+  message: z.string().trim().min(5, 'Message must be at least 5 characters').max(5000),
 });
 
 function createTransport() {
@@ -101,7 +108,7 @@ function createTransport() {
     port,
     secure: port === 465,              // SSL for 465; STARTTLS for 587
     auth: { user: process.env.SMTP_USER!, pass: process.env.SMTP_PASS! },
-    requireTLS: port === 587,          // enforce STARTTLS on 587
+    requireTLS: port !== 465,          // require STARTTLS on every non-TLS port
   });
 }
 
@@ -137,16 +144,29 @@ if (DEBUG_ENDPOINTS_ENABLED) {
   });
 }
 
-app.post('/api/contact', async (req, res) => {
+const contactLimit = rateLimit({
+  windowMs: 10 * 60 * 1000,
+  limit: 5,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  message: { error: 'Please wait before sending another message.' },
+});
+
+app.post('/api/contact', (req, res, next) => {
+  const parsed = schema.safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: parsed.error.issues[0]?.message || 'Invalid input' });
+  req.body = parsed.data;
+  next();
+}, contactLimit, async (req, res) => {
   try {
-    const { name, email, message } = schema.parse(req.body);
+    const { name, email, message } = req.body as z.infer<typeof schema>;
     const safeName = escapeHtml(name);
     const safeEmail = escapeHtml(email);
     const safeMessage = escapeHtml(message);
 
     const transporter = createTransport();
 
-    const info = await transporter.sendMail({
+    await transporter.sendMail({
       from: process.env.MAIL_FROM!,  // must be your Zoho user or a verified sender
       to: process.env.MAIL_TO!,
       replyTo: { name, address: email },
@@ -157,38 +177,22 @@ app.post('/api/contact', async (req, res) => {
              <p style="white-space:pre-wrap">${safeMessage}</p>`,
     });
 
-    console.log('Mail sent OK', { id: info.messageId });
     res.status(200).json({ ok: true });
-  } catch (err: unknown) {
-    if (err instanceof ZodError) {
-      const first = err.issues?.[0];
-      return res.status(400).json({ error: first?.message || 'Invalid input' });
-    }
-    const mailError = asMailError(err);
-    const smtpCode = mailError.responseCode || mailError.code;
-    const smtpResponse = mailError.response || mailError.command;
-    console.error('SMTP send error:', {
-      message: mailError.message,
-      code: smtpCode,
-      response: smtpResponse,
-      host: process.env.SMTP_HOST,
-      user: maskEmail(process.env.SMTP_USER),
-      from: process.env.MAIL_FROM,
-      to: process.env.MAIL_TO,
-    });
-    let hint = '';
-    if (smtpCode === 535) hint = ' (SMTP auth failed: check SMTP_USER/SMTP_PASS)';
-    if (String(smtpResponse || '').toLowerCase().includes('sender') &&
-        String(smtpResponse || '').toLowerCase().includes('not')) {
-      hint = ' (From address not allowed: set MAIL_FROM to your Zoho mailbox or verify the sender in Zoho Admin)';
-    }
-    return res.status(400).json({
-      error: mailError.message || 'Unable to send message',
-      smtpCode,
-      smtpResponse,
-      hint: hint || undefined,
+  } catch {
+    // Provider errors can contain addresses or message content. Keep them out
+    // of public responses and ordinary application logs.
+    console.error('Contact email delivery failed');
+    return res.status(502).json({
+      error: 'Unable to send message. Please try again or email contact@veloste.com.',
     });
   }
+});
+
+// Express's default development error page can expose request/parser details.
+app.use((err: unknown, _req: express.Request, res: express.Response, next: express.NextFunction) => {
+  if (res.headersSent) return next(err);
+  const status = typeof err === 'object' && err !== null && 'status' in err ? err.status : undefined;
+  res.status(status === 413 ? 413 : 400).json({ error: status === 413 ? 'Message is too large.' : 'Invalid request.' });
 });
 
 app.listen(PORT, () => {

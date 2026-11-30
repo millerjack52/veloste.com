@@ -9,10 +9,9 @@ const fontDisplay = `'VelosteFont', system-ui, Avenir, Helvetica, Arial, sans-se
 const fontBody = `system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif`;
 const fontMono = `ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace`;
 
-const API_BASE = String(
-  import.meta.env.VITE_API_BASE_URL ||
-    (import.meta.env.DEV ? "http://localhost:3001" : ""),
-).replace(/\/+$/, "");
+const API_BASE = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)
+  ? ""
+  : String(import.meta.env.VITE_API_BASE_URL || "https://veloste-mailer.vercel.app").replace(/\/+$/, "");
 
 export default function ContactPane({
   active,
@@ -29,33 +28,23 @@ export default function ContactPane({
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (sending) return;
     setSending(true);
     setError("");
 
     try {
-      if (!API_BASE) {
-        throw new Error(
-          "VITE_API_BASE_URL is not defined (and no dev fallback).",
-        );
-      }
-
       const res = await fetch(`${API_BASE}/api/contact`, {
         method: "POST",
+        credentials: "omit",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, message }),
       });
 
-      if (!res.ok) {
-        let msg = "Failed to send message";
-        try {
-          const data = await res.json();
-          if (data?.error)
-            msg = data.error + (data?.hint ? ` ${data.hint}` : "");
-        } catch {
-          const txt = await res.text().catch(() => "");
-          if (txt) msg = txt;
-        }
-        throw new Error(msg);
+      if (res.status === 429) {
+        throw new Error("Too many messages. Please wait before trying again or email contact@veloste.com.");
+      }
+      if (!res.ok || (await res.json()).ok !== true) {
+        throw new Error("Unable to send your message. Please try again or email contact@veloste.com.");
       }
 
       setSent(true);
@@ -157,7 +146,7 @@ export default function ContactPane({
           font-size: clamp(11px, 1vw, 13px);
           letter-spacing: 0.14em;
           text-transform: uppercase;
-          color: rgba(0, 0, 0, 0.55);
+          color: rgba(0, 0, 0, 0.7);
         }
         .contact-field {
           box-sizing: border-box;
@@ -194,7 +183,7 @@ export default function ContactPane({
           font-family: ${fontBody};
           font-size: clamp(13px, 1.2vw, 14px);
           line-height: 1.5;
-          color: rgba(0, 0, 0, 0.55);
+          color: rgba(0, 0, 0, 0.7);
         }
         .contact-consent a {
           color: #000;
@@ -286,14 +275,13 @@ export default function ContactPane({
                 reply with a recommended scope and next steps.
               </p>
               <p className="contact-meta">
-                Calgary-based, serving Airdrie, Cochrane, Okotoks, and
-                Chestermere. Email{" "}
+                Serving businesses across Brisbane, Queensland. Email{" "}
                 <a href="mailto:contact@veloste.com">contact@veloste.com</a> or
-                call <a href="tel:+18255214542">(825) 521-4542</a>.
+                call <a href="tel:+18255214542">+1 (825) 521-4542</a>.
               </p>
               <p className="contact-meta">
                 Prefer to scope it yourself first? Try the free{" "}
-                <a href="/resources/website-brief-calgary/">
+                <a href="/resources/website-brief-brisbane/">
                   website brief builder
                 </a>
                 .
@@ -302,8 +290,9 @@ export default function ContactPane({
               {!sent ? (
                 <form
                   className="contact-form"
+                  method="post"
                   onSubmit={handleSubmit}
-                  noValidate
+                  aria-describedby="contact-privacy"
                 >
                   <div className="contact-fields-row">
                     <div className="contact-field-wrap">
@@ -317,6 +306,8 @@ export default function ContactPane({
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         required
+                        minLength={1}
+                        maxLength={100}
                         autoComplete="name"
                         placeholder="Your name"
                       />
@@ -332,6 +323,7 @@ export default function ContactPane({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         required
+                        maxLength={254}
                         autoComplete="email"
                         placeholder="you@example.com"
                       />
@@ -346,6 +338,8 @@ export default function ContactPane({
                       id="contact-message"
                       className="contact-field contact-textarea"
                       required
+                      minLength={5}
+                      maxLength={5000}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Tell us about your project, timeline, and goals…"
@@ -353,10 +347,14 @@ export default function ContactPane({
                     />
                   </div>
 
-                  <p className="contact-consent">
-                    Your name, email, and message are used only to reply about
-                    your project. See the{" "}
-                    <a href="/privacy/">privacy policy</a>.
+                  <p className="contact-consent" id="contact-privacy">
+                    By sending, you ask Veloste Limited to use your name, email,
+                    and message to respond to your inquiry. Our hosting and email
+                    providers process these details, including outside Australia. This does not subscribe you to marketing. Please
+                    do not send passwords, payment details, or sensitive personal
+                    information. See our <a href="/privacy/">privacy policy</a>,
+                    including provider information and how to contact our privacy
+                    officer.
                   </p>
 
                   {error && (
@@ -374,7 +372,7 @@ export default function ContactPane({
                   </button>
                 </form>
               ) : (
-                <p className="contact-success">
+                <p className="contact-success" role="status">
                   Thanks — we&apos;ll get back to you shortly.
                 </p>
               )}

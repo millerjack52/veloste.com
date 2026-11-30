@@ -47,6 +47,7 @@ coverage/
 *.lcov
 .cache/
 .temp/
+.local-preview-archive/
 .tmp/
 out/
 logs/

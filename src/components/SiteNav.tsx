@@ -1,64 +1,60 @@
-import React, { useEffect, useState } from "react";
+import { useEffect } from "react";
 
-function setProgress(p: number) {
-  window.dispatchEvent(
-    new CustomEvent("veloste:setProgress", { detail: { p } }),
-  );
-}
+type Pane = "about" | "contact";
 
-export default function SiteNav({
-  onOpenWork,
-  onPrefetchWork,
-}: {
+// The primary links are also the no-script navigation. Enhance ordinary clicks
+// only while the scene is ready, keeping native link and new-tab behaviour.
+export default function SiteNav({ onOpenWork, onCloseWork, onPrefetchWork }: {
   onOpenWork: () => void;
+  onCloseWork: () => void;
   onPrefetchWork: () => void;
 }) {
-  const [side, setSide] = useState<"left" | "right" | null>(null);
-
   useEffect(() => {
-    const onLeft = (e: Event) => {
-      const active = (e as CustomEvent<{ active: boolean }>).detail.active;
-      setSide((prev) => (active ? "left" : prev === "left" ? null : prev));
-    };
-    const onRight = (e: Event) => {
-      const active = (e as CustomEvent<{ active: boolean }>).detail.active;
-      setSide((prev) => (active ? "right" : prev === "right" ? null : prev));
-    };
-    window.addEventListener("veloste:leftInteractive", onLeft);
-    window.addEventListener("veloste:rightInteractive", onRight);
+    const nav = document.getElementById("home-nav")!;
+    const work = document.getElementById("work")!;
+    let activePane: Pane | null = null;
+    function updatePane(pane: Pane, event: Event) {
+      const active = (event as CustomEvent<{ active: boolean }>).detail.active;
+      const link = document.getElementById(pane)!;
+      if (active) {
+        activePane = pane;
+        link.setAttribute("aria-current", "location");
+      } else {
+        if (activePane === pane) activePane = null;
+        link.removeAttribute("aria-current");
+      }
+    }
+    const aboutChanged = (event: Event) => updatePane("about", event);
+    const contactChanged = (event: Event) => updatePane("contact", event);
+    function navigate(event: MouseEvent) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!document.documentElement.classList.contains("scene-ready")) return;
+      const link = event.target instanceof Element ? event.target.closest("a") : null;
+      if (!link || !["about", "work", "contact"].includes(link.id)) return;
+      event.preventDefault();
+      const inWork = Boolean(nav.closest("dialog[open]"));
+      if (inWork) onCloseWork();
+      if (link.id === "work") {
+        if (!inWork) onOpenWork();
+      }
+      else {
+        const p = !inWork && activePane === link.id ? 0 : link.id === "about" ? -1 : 1;
+        window.dispatchEvent(new CustomEvent("veloste:setProgress", { detail: { p } }));
+      }
+    }
+    nav.addEventListener("click", navigate);
+    work.addEventListener("mouseenter", onPrefetchWork);
+    work.addEventListener("focus", onPrefetchWork);
+    window.addEventListener("veloste:leftInteractive", aboutChanged);
+    window.addEventListener("veloste:rightInteractive", contactChanged);
     return () => {
-      window.removeEventListener("veloste:leftInteractive", onLeft);
-      window.removeEventListener("veloste:rightInteractive", onRight);
+      nav.removeEventListener("click", navigate);
+      work.removeEventListener("mouseenter", onPrefetchWork);
+      work.removeEventListener("focus", onPrefetchWork);
+      window.removeEventListener("veloste:leftInteractive", aboutChanged);
+      window.removeEventListener("veloste:rightInteractive", contactChanged);
+      nav.querySelector("[aria-current]")?.removeAttribute("aria-current");
     };
-  }, []);
-
-  return (
-    <nav className="site-nav" aria-label="Primary">
-      <div className="site-nav__pill glass">
-        <button
-          type="button"
-          className={`site-nav__link${side === "left" ? " is-active" : ""}`}
-          onClick={() => setProgress(side === "left" ? 0 : -1)}
-        >
-          About
-        </button>
-        <button
-          type="button"
-          className="site-nav__link"
-          onClick={onOpenWork}
-          onMouseEnter={onPrefetchWork}
-          onFocus={onPrefetchWork}
-        >
-          Work
-        </button>
-        <button
-          type="button"
-          className={`site-nav__link${side === "right" ? " is-active" : ""}`}
-          onClick={() => setProgress(side === "right" ? 0 : 1)}
-        >
-          Contact
-        </button>
-      </div>
-    </nav>
-  );
+  }, [onOpenWork, onCloseWork, onPrefetchWork]);
+  return null;
 }

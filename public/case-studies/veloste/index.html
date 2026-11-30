@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-CA" class="case-snap">
+<html lang="en-AU" class="case-study">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -14,7 +14,7 @@
     />
     <meta name="theme-color" content="#000000" />
     <link rel="canonical" href="https://www.veloste.com/case-studies/veloste/" />
-    <link rel="alternate" hreflang="en-CA" href="https://www.veloste.com/case-studies/veloste/" />
+    <link rel="alternate" hreflang="en-AU" href="https://www.veloste.com/case-studies/veloste/" />
     <link
       rel="alternate"
       hreflang="x-default"
@@ -28,8 +28,8 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="preload" href="/case-studies/veloste/assets/veloste-landing.webp" as="image" />
     <link rel="stylesheet" href="/tokens.css" />
+    <link rel="stylesheet" href="/navigation.css" />
     <link rel="stylesheet" href="/seo-pages.css" />
 
     <meta property="og:type" content="article" />
@@ -48,7 +48,7 @@
       property="og:image:alt"
       content="The Veloste landing screen: a chrome star rendered live in WebGL over the wordmark"
     />
-    <meta property="og:locale" content="en_CA" />
+    <meta property="og:locale" content="en_AU" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Veloste.com Website Case Study | Veloste" />
     <meta
@@ -72,7 +72,7 @@
             "url": "https://www.veloste.com/case-studies/veloste/",
             "datePublished": "2026-09-23",
             "dateModified": "2026-09-23",
-            "inLanguage": "en-CA",
+            "inLanguage": "en-AU",
             "image": [
               "https://www.veloste.com/case-studies/veloste/assets/veloste-landing.webp",
               "https://www.veloste.com/case-studies/veloste/assets/veloste-flood.webp",
@@ -148,17 +148,16 @@
       <a class="pill-nav__brand" href="/" aria-label="Veloste homepage">
         <img src="/vstar.svg" alt="" width="18" height="18" />
       </a>
-      <a class="pill-nav__link" href="/#about">About</a>
-      <a class="pill-nav__link" href="/#work">Work</a>
-      <a class="pill-nav__link" href="/#contact">Contact</a>
+      <a class="pill-nav__link" href="/web-developer-brisbane/#services">About</a>
+      <a class="pill-nav__link" href="/web-developer-brisbane/#work">Work</a>
+      <a class="pill-nav__link" href="/web-developer-brisbane/#contact">Contact</a>
     </nav>
 
     <main id="main">
       <article>
         <header class="case-hero">
           <div>
-            <a class="back-link" href="/#work"><span aria-hidden="true">&#8592;</span> All case studies</a>
-            <p class="eyebrow">Case study / Studio website</p>
+            <a class="back-link" href="/web-developer-brisbane/#work"><span aria-hidden="true">&#8592;</span> All case studies</a>
             <h1>Veloste.com</h1>
             <p class="hero-lede">
               Our own site. A single-screen, real-time 3D experience whose layout is a working
@@ -169,7 +168,7 @@
           </div>
           <ul class="case-meta" aria-label="Project details">
             <li><strong>Client</strong><span>Veloste, in-house</span></li>
-            <li><strong>Location</strong><span>Calgary, Alberta</span></li>
+            <li><strong>Project origin</strong><span>Calgary, Alberta</span></li>
             <li><strong>Industry</strong><span>Design and development studio</span></li>
             <li>
               <strong>Scope</strong>
@@ -180,7 +179,6 @@
 
         <section class="section surface-light intro-section" aria-labelledby="challenge-title">
           <div>
-            <p class="eyebrow">The challenge</p>
             <h2 id="challenge-title">Show what we do instead of saying it.</h2>
           </div>
           <div class="prose">
@@ -202,16 +200,14 @@
         <section class="section surface-light" aria-labelledby="ux-title">
           <div class="section-heading split-heading">
             <div>
-              <p class="eyebrow">The interaction</p>
               <h2 id="ux-title">Unique, yet familiar.</h2>
             </div>
             <div class="prose">
               <p>
-                The entire site lives on one scroll axis that runs from minus one to plus one.
-                The landing sits at zero: a black screen, the wordmark, and the chrome star.
-                Scrolling down opens About. Scrolling up from the landing opens Contact. That is
-                the only gesture a visitor has to know, and it is the one they already use
-                everywhere else. The page does not move down, though. It opens.
+                The interactive star moves along one scroll axis. Start in the centre and scroll
+                toward either end to open About or Contact. Visitors can also go straight to
+                selected work or a quote from the HTML homepage. On phones, the first view
+                uses a still of the same star and offers the live scene on request.
               </p>
               <p>
                 As progress passes a dead zone, a white circle at the star's tip solidifies and
@@ -240,7 +236,7 @@
             <img
               src="/case-studies/veloste/assets/veloste-landing.webp"
               alt="The Veloste landing screen: a chrome star rendered live in WebGL over the wordmark on black"
-              loading="eager"
+              loading="lazy"
               decoding="async"
             />
             <img
@@ -291,7 +287,6 @@
         <section class="section surface-light" aria-labelledby="layout-title">
           <div class="section-heading split-heading">
             <div>
-              <p class="eyebrow">The layout</p>
               <h2 id="layout-title">Every surface demonstrates a service.</h2>
             </div>
             <div class="prose">
@@ -343,7 +338,6 @@
         <section class="section surface-light" aria-labelledby="star-title">
           <div class="section-heading split-heading">
             <div>
-              <p class="eyebrow">The 3D logo and painted normals</p>
               <h2 id="star-title">A light mesh that reads as worked metal.</h2>
             </div>
             <div class="prose">
@@ -403,7 +397,6 @@
 
         <section class="section surface-light local-section" aria-labelledby="perf-title">
           <div>
-            <p class="eyebrow">Optimisation</p>
             <h2 id="perf-title">Render only when something changes.</h2>
           </div>
           <div class="prose">
@@ -446,18 +439,17 @@
 
       <section class="contact-section" aria-labelledby="contact-title">
         <div>
-          <p class="eyebrow">Build the next case study</p>
           <h2 id="contact-title">Want a site that proves what you do?</h2>
         </div>
         <div>
           <p>
             Veloste builds conversion-focused websites, motion systems, and real-time 3D
-            experiences for businesses in Calgary, Alberta, and beyond. Send your goals,
+            experiences for businesses in Brisbane, Queensland, and beyond. Send your goals,
             timeline, and budget range to get the right next step.
           </p>
           <div class="contact-actions">
-            <a class="button button-primary" href="/#contact">Start a conversation</a>
-            <a class="button button-secondary" href="/web-developer-calgary/">Calgary web development</a>
+            <a class="button button-primary" href="/web-developer-brisbane/#contact">Start a conversation</a>
+            <a class="button button-secondary" href="/web-developer-brisbane/">Brisbane web development</a>
           </div>
           <p class="contact-meta-line">
             Prefer email?
@@ -472,13 +464,15 @@
         <img src="/vstar.svg" alt="" width="20" height="20" />
         <span>Veloste</span>
       </a>
-      <p>Custom web design and development in Calgary, Alberta.</p>
+      <p>Custom web design and development in Brisbane, Queensland.</p>
       <nav aria-label="Footer">
         <a href="/">Interactive homepage</a>
-        <a href="/web-developer-calgary/">Services</a>
-        <a href="/resources/website-brief-calgary/">Free brief builder</a>
+        <a href="/web-developer-brisbane/">Services</a>
+        <a href="/resources/website-brief-brisbane/">Free brief builder</a>
         <a href="mailto:contact@veloste.com">Contact</a>
         <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/accessibility/">Accessibility</a>
       </nav>
     </footer>
     <script src="/nav.js" defer></script>

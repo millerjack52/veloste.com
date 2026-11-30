@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-CA">
+<html lang="en-AU">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vstar.svg" />
@@ -7,10 +7,10 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>Veloste | Custom Web Design Studio in Calgary</title>
+    <title>Veloste | Custom Web Design Studio in Brisbane</title>
     <meta
       name="description"
-      content="Veloste is a Calgary web design studio creating custom websites, motion-led interfaces, and interactive 3D experiences for ambitious businesses."
+      content="Veloste is a Brisbane web design studio creating custom websites, motion-led interfaces, and interactive 3D experiences for ambitious businesses."
     />
     <meta
       name="robots"
@@ -18,6 +18,8 @@
     />
     <meta name="theme-color" content="#000000" />
     <link rel="stylesheet" href="/tokens.css" />
+    <link rel="stylesheet" href="/navigation.css" />
+    <link rel="stylesheet" href="/src/index.css" />
     <link
       rel="preload"
       href="/fonts/Dream-Orphans.woff2"
@@ -32,15 +34,8 @@
       type="font/woff2"
       crossorigin
     />
-    <link
-      rel="preload"
-      href="/models/vstar.glb"
-      as="fetch"
-      type="model/gltf-binary"
-      crossorigin
-    />
     <link rel="canonical" href="https://www.veloste.com/" />
-    <link rel="alternate" hreflang="en-CA" href="https://www.veloste.com/" />
+    <link rel="alternate" hreflang="en-AU" href="https://www.veloste.com/" />
     <link rel="alternate" hreflang="x-default" href="https://www.veloste.com/" />
     <link rel="apple-touch-icon" href="/vstar.svg" />
     <meta property="og:type" content="website" />
@@ -48,27 +43,27 @@
     <meta property="og:url" content="https://www.veloste.com/" />
     <meta
       property="og:title"
-      content="Veloste | Custom Web Design Studio in Calgary"
+      content="Veloste | Custom Web Design Studio in Brisbane"
     />
     <meta
       property="og:description"
-      content="Custom websites, motion-led interfaces, and interactive 3D experiences designed and developed by Veloste in Calgary."
+      content="Custom websites, motion-led interfaces, and interactive 3D experiences designed and developed by Veloste in Brisbane."
     />
-    <meta property="og:image" content="https://www.veloste.com/og-calgary-v3.png" />
-    <meta property="og:image:width" content="1730" />
-    <meta property="og:image:height" content="909" />
-    <meta property="og:image:alt" content="Veloste custom web design studio in Calgary" />
-    <meta property="og:locale" content="en_CA" />
+    <meta property="og:image" content="https://www.veloste.com/og-brisbane.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Veloste custom web design studio in Brisbane" />
+    <meta property="og:locale" content="en_AU" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Veloste | Custom Web Design Studio in Calgary"
+      content="Veloste | Custom Web Design Studio in Brisbane"
     />
     <meta
       name="twitter:description"
-      content="Custom websites, motion-led interfaces, and interactive 3D experiences from a Calgary design and development studio."
+      content="Custom websites, motion-led interfaces, and interactive 3D experiences from a Brisbane design and development studio."
     />
-    <meta name="twitter:image" content="https://www.veloste.com/og-calgary-v3.png" />
+    <meta name="twitter:image" content="https://www.veloste.com/og-brisbane.png" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -77,40 +72,16 @@
         "name": "Veloste",
         "url": "https://www.veloste.com/",
         "logo": "https://www.veloste.com/vstar.svg",
-        "image": "https://www.veloste.com/og-calgary-v3.png",
+        "image": "https://www.veloste.com/og-brisbane.png",
         "email": "contact@veloste.com",
-        "description": "Calgary web design and website development studio creating brand-led websites, interaction systems, and immersive 3D web experiences for clients across Canada and the United States.",
+        "description": "Brisbane web design and website development studio creating brand-led websites, interaction systems, and immersive 3D web experiences for businesses in Brisbane.",
         "telephone": "+1-825-521-4542",
         "priceRange": "$$",
-        "areaServed": [
-          {
+        "areaServed": {
             "@type": "City",
-            "name": "Calgary",
-            "containedInPlace": { "@type": "AdministrativeArea", "name": "Alberta" }
+            "name": "Brisbane",
+            "containedInPlace": { "@type": "AdministrativeArea", "name": "Queensland" }
           },
-          {
-            "@type": "City",
-            "name": "Airdrie",
-            "containedInPlace": { "@type": "AdministrativeArea", "name": "Alberta" }
-          },
-          {
-            "@type": "City",
-            "name": "Cochrane",
-            "containedInPlace": { "@type": "AdministrativeArea", "name": "Alberta" }
-          },
-          {
-            "@type": "City",
-            "name": "Okotoks",
-            "containedInPlace": { "@type": "AdministrativeArea", "name": "Alberta" }
-          },
-          {
-            "@type": "City",
-            "name": "Chestermere",
-            "containedInPlace": { "@type": "AdministrativeArea", "name": "Alberta" }
-          },
-          { "@type": "Country", "name": "Canada" },
-          { "@type": "Country", "name": "United States" }
-        ],
         "contactPoint": {
           "@type": "ContactPoint",
           "contactType": "sales",
@@ -165,8 +136,8 @@
             "@id": "https://www.veloste.com/#website",
             "url": "https://www.veloste.com/",
             "name": "Veloste",
-            "description": "Calgary web design studio: custom websites, motion-led interfaces, and 3D web experiences.",
-            "inLanguage": "en-CA",
+            "description": "Brisbane web design studio: custom websites, motion-led interfaces, and 3D web experiences.",
+            "inLanguage": "en-AU",
             "publisher": { "@id": "https://www.veloste.com/#business" }
           },
           {
@@ -175,7 +146,7 @@
             "name": "Veloste",
             "url": "https://www.veloste.com/",
             "logo": "https://www.veloste.com/vstar.svg",
-            "image": "https://www.veloste.com/og-calgary-v3.png",
+            "image": "https://www.veloste.com/og-brisbane.png",
             "email": "contact@veloste.com",
             "telephone": "+1-825-521-4542"
           }
@@ -188,49 +159,45 @@
         "@type": "WebPage",
         "@id": "https://www.veloste.com/#webpage",
         "url": "https://www.veloste.com/",
-        "name": "Veloste | Custom Web Design Studio in Calgary",
-        "description": "Veloste is a Calgary web design studio creating custom websites, motion-led interfaces, and interactive 3D experiences.",
-        "dateModified": "2026-09-23",
+        "name": "Veloste | Custom Web Design Studio in Brisbane",
+        "description": "Veloste is a Brisbane web design studio creating custom websites, motion-led interfaces, and interactive 3D experiences.",
+        "dateModified": "2026-12-01",
         "isPartOf": { "@id": "https://www.veloste.com/#website" },
         "about": { "@id": "https://www.veloste.com/#business" },
         "mentions": [
-          { "@type": "WebPage", "url": "https://www.veloste.com/web-developer-calgary/" },
+          { "@type": "WebPage", "url": "https://www.veloste.com/web-developer-brisbane/" },
           { "@type": "Article", "url": "https://www.veloste.com/case-studies/juniper-hotel/" },
           { "@type": "Article", "url": "https://www.veloste.com/case-studies/golden-electrical/" },
           { "@type": "Article", "url": "https://www.veloste.com/case-studies/veloste/" },
-          { "@type": "WebApplication", "url": "https://www.veloste.com/resources/website-brief-calgary/" }
+          { "@type": "WebApplication", "url": "https://www.veloste.com/resources/website-brief-brisbane/" }
         ]
       }
     </script>
   </head>
   <body>
-    <noscript>
-      <main style="max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; font-family: system-ui, sans-serif; line-height: 1.5">
-        <h1 style="font-size: 1.5rem">Custom web design, motion, and interactive development</h1>
-        <p>
-          Veloste is a Calgary design and development studio building custom websites,
-          motion-led interfaces, and immersive 3D experiences for businesses across Canada and the United States.
-        </p>
-        <p>
-          <a href="https://www.veloste.com/web-developer-calgary/">Calgary web developer services</a>
-          &middot;
-          <a href="https://www.veloste.com/case-studies/juniper-hotel/">Juniper Hotel website case study</a>
-          &middot;
-          <a href="https://www.veloste.com/case-studies/golden-electrical/">Golden Electrical website case study</a>
-          &middot;
-          <a href="https://www.veloste.com/case-studies/veloste/">Veloste.com website case study</a>
-          &middot;
-          <a href="https://www.veloste.com/resources/website-brief-calgary/">Free Calgary website brief builder</a>
-        </p>
-        <p>
-          <a href="mailto:contact@veloste.com">contact@veloste.com</a>
-          &middot;
-          <a href="tel:+18255214542">(825) 521-4542</a>
-        </p>
-        <p>This site requires JavaScript for the full experience.</p>
-      </main>
-    </noscript>
-    <div id="root"></div>
+    <a href="#site-main" class="skip-to-main">Skip to main content</a>
+    <main id="site-main" tabindex="-1">
+      <h1 class="visually-hidden">Veloste</h1>
+      <nav class="pill-nav" id="home-nav" aria-label="Primary">
+        <a class="pill-nav__brand" href="/" aria-label="Veloste homepage">
+          <img src="/vstar.svg" alt="" width="18" height="18" />
+        </a>
+        <a class="pill-nav__link" id="about" href="/web-developer-brisbane/#services">About</a>
+        <a class="pill-nav__link" id="work" href="/web-developer-brisbane/#work">Work</a>
+        <a class="pill-nav__link" id="contact" href="/web-developer-brisbane/#contact">Contact</a>
+      </nav>
+      <picture class="home-poster" aria-hidden="true">
+        <source media="(max-width: 640px) and (orientation: portrait)" srcset="/images/star-mobile.webp" />
+        <img src="/images/star-desktop.webp" alt="" fetchpriority="high" width="1440" height="900" />
+      </picture>
+      <button class="enable-scene" type="button" hidden>Explore in 3D</button>
+      <div id="root"></div>
+    </main>
+    <footer class="legal-links" aria-label="Website information">
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="/accessibility/">Accessibility</a>
+    </footer>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -13,27 +13,23 @@ const fontMono = `ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace`
 const ABOUT_SECTIONS = [
   {
     id: "intro",
-    eyebrow: "Calgary-first. Built custom.",
     title: "Custom web design, motion, and interactive development.",
-    body: "Veloste is a Calgary design and development studio building custom websites, motion-led interfaces, and immersive 3D experiences for businesses across Canada and the United States.",
+    body: "Veloste is a Brisbane design and development studio building custom websites, motion-led interfaces, and immersive 3D experiences for Brisbane businesses.",
   },
   {
     id: "services",
-    eyebrow: "Strategy, design, code.",
     title: "Custom websites built to convert.",
     body: "For teams that need more than a theme: clean structure, conversion-focused UX, strong visual systems, and code your team can iterate with confidence.",
   },
   {
     id: "work",
-    eyebrow: "For teams with momentum.",
     title: "Built for teams that need clarity and momentum.",
-    body: "Veloste works with Calgary small businesses and founder-led teams - local service businesses that need qualified leads, teams replacing dated websites that do not explain value clearly, and businesses launching new offers that need a conversion-ready web presence quickly.",
+    body: "Veloste works with Brisbane small businesses and founder-led teams - local service businesses that need qualified leads, teams replacing dated websites that do not explain value clearly, and businesses launching new offers that need a conversion-ready web presence quickly.",
   },
   {
     id: "team",
-    eyebrow: "Clear scope. Fast iteration.",
     title: "Discovery through launch, with clear scope.",
-    body: "Every project starts with discovery: goals, audience, constraints, and conversion path. From there we shape structure and art direction, build with responsive QA and performance tuning, then support launch and post-launch iteration. Calgary-first delivery, with support across Airdrie, Cochrane, Okotoks, and Chestermere.",
+    body: "Every project starts with discovery: goals, audience, constraints, and conversion path. From there we shape structure and art direction, build with responsive QA and performance tuning, then support launch and post-launch iteration. We work directly with businesses across Brisbane.",
   },
 ] as const;
 
@@ -167,14 +163,6 @@ export default function AboutPane({ active }: { active: boolean }) {
         }
         .about-heading {
           min-width: 0;
-        }
-        .about-eyebrow {
-          margin: 0 0 clamp(12px, 1.7vw, 20px);
-          font-family: ${fontMono};
-          font-size: clamp(10px, 0.9vw, 12px);
-          letter-spacing: 0.18em;
-          text-transform: uppercase;
-          color: rgba(0, 0, 0, 0.55);
         }
         .about-title {
           margin: 0;
@@ -497,11 +485,7 @@ export default function AboutPane({ active }: { active: boolean }) {
                 <div className="about-content">
                   <div className="about-heading">
                     
-                    {idx === 0 ? (
-                      <h1 className="about-title">{section.title}</h1>
-                    ) : (
-                      <h2 className="about-title">{section.title}</h2>
-                    )}
+                    <h2 className="about-title">{section.title}</h2>
                   </div>
 
                   <div className="about-support">
@@ -566,13 +550,13 @@ export default function AboutPane({ active }: { active: boolean }) {
               </section>
             ))}
             <nav className="about-resource-links" aria-label="Veloste services and work">
-              <a href="/web-developer-calgary/">Calgary web developer services</a>
+              <a href="/web-developer-brisbane/">Brisbane web developer services</a>
               <a href="/case-studies/juniper-hotel/">Juniper Hotel case study</a>
               <a href="/case-studies/golden-electrical/">Golden Electrical case study</a>
               <a href="/case-studies/veloste/">Veloste.com case study</a>
-              <a href="/resources/website-brief-calgary/">Free website brief builder</a>
+              <a href="/resources/website-brief-brisbane/">Free website brief builder</a>
               <a
-                href="#contact"
+                href="/web-developer-brisbane/#contact"
                 onClick={(e) => {
                   e.preventDefault();
                   window.dispatchEvent(

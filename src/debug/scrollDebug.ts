@@ -45,7 +45,11 @@ const isEnabled = () => {
   if (typeof window === "undefined") return false;
   const byQuery = new URLSearchParams(window.location.search).get("debugScroll");
   if (byQuery === "1") return true;
-  return window.localStorage.getItem("velosteDebugScroll") === "1";
+  try {
+    return window.localStorage.getItem("velosteDebugScroll") === "1";
+  } catch {
+    return false;
+  }
 };
 
 export type ScrollDebugSnapshot = {
