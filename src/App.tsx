@@ -1,8 +1,10 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import LogoScene from "./scenes/LogoScene";
+import { takeInitialScroll } from "./controls/initialScroll";
 
 function restoreStaticHome() {
+  takeInitialScroll();
   document.documentElement.classList.remove("scene-ready", "veloste-light", "veloste-panel-open");
 }
 

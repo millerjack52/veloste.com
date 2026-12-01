@@ -1,3 +1,5 @@
+import { captureInitialScroll, takeInitialScroll } from "./controls/initialScroll";
+
 const servicePage = "/web-developer-brisbane/";
 const legacySections: Record<string, string> = {
   "#about": "#services",
@@ -12,30 +14,33 @@ function openLegacySection() {
 }
 
 function loadScene() {
+  captureInitialScroll();
   void import("./App").then(({ mountScene }) => mountScene()).catch(() => {
-    // The static homepage remains available if the scene bundle cannot load.
+    takeInitialScroll();
   });
 }
 
 if (!openLegacySection()) {
   window.addEventListener("hashchange", openLegacySection);
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  const optional = window.matchMedia("(max-width: 640px), (prefers-reduced-motion: reduce)").matches || connection?.saveData;
-  if (optional) {
+  const limitEffects = window.matchMedia("(prefers-reduced-motion: reduce)").matches || connection?.saveData;
+  const compact = window.matchMedia("(max-width: 640px)").matches;
+  let optedIn = false;
+  if (compact && !limitEffects) {
+    try { optedIn = sessionStorage.getItem("veloste:explore-3d") === "yes"; } catch { /* Storage is optional. */ }
+  }
+  if (limitEffects || (compact && !optedIn)) {
     const button = document.querySelector<HTMLButtonElement>(".enable-scene")!;
     button.hidden = false;
     button.addEventListener("click", () => {
+      if (compact && !limitEffects) {
+        try { sessionStorage.setItem("veloste:explore-3d", "yes"); } catch { /* Continue in this document. */ }
+      }
       button.hidden = true;
       document.getElementById("work")?.focus({ preventScroll: true });
       loadScene();
     }, { once: true });
   } else {
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      if (typeof window.requestIdleCallback === "function") {
-        window.requestIdleCallback(loadScene, { timeout: 1500 });
-      } else {
-        loadScene();
-      }
-    }));
+    loadScene();
   }
 }

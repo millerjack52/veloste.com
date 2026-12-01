@@ -135,12 +135,32 @@ h1, h2, h3, h4, h5, h6 {
 .home-poster {
   position: absolute;
   inset: 0;
+  height: 100dvh;
+  overflow: hidden;
   pointer-events: none;
 }
+.bg-text {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 0;
+  font-family: "Dream Orphans", sans-serif;
+  font-size: clamp(64px, 17vw, 500px);
+  color: #fff;
+  text-shadow: 0 0 22px rgba(255, 255, 255, 0.14);
+  transform: scale(1.8, 2.5);
+  opacity: calc(1 - var(--veloste-about-open, 0));
+}
 .home-poster img {
-  width: 100%;
+  /* The perspective camera frames the star by viewport height. */
+  position: absolute;
+  top: 0;
+  left: 50%;
   height: 100%;
-  object-fit: cover;
+  width: auto;
+  max-width: none;
+  transform: translateX(-50%);
 }
 #root {
   position: absolute;

@@ -6,6 +6,7 @@ import {
 } from "../context/ScrollProgressContext";
 import { useScrollProgress } from "../context/scrollProgressState";
 import { scrollDebug } from "../debug/scrollDebug";
+import { takeInitialScroll, wheelPixels } from "./initialScroll";
 
 function ScrollProgressFrame({
   children,
@@ -14,6 +15,30 @@ function ScrollProgressFrame({
 }) {
   const { pRef, pTargetRef, smooth } = useScrollProgress();
   const velRef = useRef(0);
+  const invalidate = useThree((s) => s.invalidate);
+
+  useEffect(() => {
+    const onSetProgress = (event: Event) => {
+      const detail = (event as CustomEvent<{ p: number; immediate?: boolean }>).detail;
+      if (!detail || !Number.isFinite(detail.p)) return;
+      const next = THREE.MathUtils.clamp(detail.p, -1, 1);
+      scrollDebug.recordInput({
+        t: performance.now(),
+        mode: "api",
+        deltaP: next - pTargetRef.current,
+        consumed: true,
+        clamped: next !== detail.p,
+      });
+      if (detail.immediate) {
+        pRef.current = next;
+        velRef.current = 0;
+      }
+      pTargetRef.current = next;
+      invalidate();
+    };
+    window.addEventListener("veloste:setProgress", onSetProgress);
+    return () => window.removeEventListener("veloste:setProgress", onSetProgress);
+  }, [invalidate, pRef, pTargetRef]);
 
   useFrame((state, dt) => {
     /* Critically damped spring instead of an exponential lerp: wheel
@@ -106,9 +131,8 @@ function ScrollProgressInput({
     };
 
     const onWheel = (e: WheelEvent) => {
-      const modeScale =
-        e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1;
-      const dy = e.deltaY * modeScale;
+      if (e.ctrlKey) return;
+      const dy = wheelPixels(e);
       if (paneAbsorbs(e.target, dy)) return;
       const dP = deltaToP(dy);
       const prevTarget = pTargetRef.current;
@@ -180,21 +204,6 @@ function ScrollProgressInput({
       paneOwnsGesture = false;
     };
 
-    const onSetProgress = (e: Event) => {
-      const detail = (e as CustomEvent<{ p?: number }>).detail;
-      if (!detail || typeof detail.p !== "number") return;
-      const nextClamped = clamp(detail.p);
-      scrollDebug.recordInput({
-        t: performance.now(),
-        mode: "api",
-        deltaP: detail.p - pTargetRef.current,
-        consumed: true,
-        clamped: Math.abs(nextClamped - detail.p) > 1e-9,
-      });
-      pTargetRef.current = nextClamped;
-      invalidate();
-    };
-
     // Deep links from the static pages: /#about and /#contact land on the
     // matching pane instead of the black landing. Also fires on in-page
     // hash navigation (no reload) via hashchange.
@@ -205,16 +214,17 @@ function ScrollProgressInput({
       invalidate();
     };
     applyHash();
+    const pending = takeInitialScroll();
+    if (pending) {
+      pTargetRef.current = clamp(pTargetRef.current + deltaToP(pending));
+      invalidate();
+    }
 
     window.addEventListener("wheel", onWheel, { passive: false });
     window.addEventListener("touchstart", onTouchStart, { passive: true });
     window.addEventListener("touchmove", onTouchMove, { passive: false });
     window.addEventListener("touchend", onTouchEnd, { passive: true });
     window.addEventListener("hashchange", applyHash);
-    window.addEventListener(
-      "veloste:setProgress",
-      onSetProgress as EventListener,
-    );
 
     return () => {
       window.removeEventListener("hashchange", applyHash);
@@ -222,10 +232,6 @@ function ScrollProgressInput({
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("touchend", onTouchEnd);
-      window.removeEventListener(
-        "veloste:setProgress",
-        onSetProgress as EventListener,
-      );
     };
   }, [ticksToMax, notchSize, polarity, pTargetRef, invalidate]);
 

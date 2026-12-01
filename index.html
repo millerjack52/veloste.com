@@ -75,7 +75,6 @@
         "image": "https://www.veloste.com/og-brisbane.png",
         "email": "contact@veloste.com",
         "description": "Brisbane web design and website development studio creating brand-led websites, interaction systems, and immersive 3D web experiences for businesses in Brisbane.",
-        "telephone": "+1-825-521-4542",
         "priceRange": "$$",
         "areaServed": {
             "@type": "City",
@@ -86,7 +85,6 @@
           "@type": "ContactPoint",
           "contactType": "sales",
           "email": "contact@veloste.com",
-          "telephone": "+1-825-521-4542",
           "availableLanguage": ["English"]
         },
         "founder": {
@@ -147,8 +145,7 @@
             "url": "https://www.veloste.com/",
             "logo": "https://www.veloste.com/vstar.svg",
             "image": "https://www.veloste.com/og-brisbane.png",
-            "email": "contact@veloste.com",
-            "telephone": "+1-825-521-4542"
+            "email": "contact@veloste.com"
           }
         ]
       }
@@ -179,17 +176,17 @@
     <main id="site-main" tabindex="-1">
       <h1 class="visually-hidden">Veloste</h1>
       <nav class="pill-nav" id="home-nav" aria-label="Primary">
-        <a class="pill-nav__brand" href="/" aria-label="Veloste homepage">
+        <a class="pill-nav__brand" id="home" href="#site-main" aria-label="Veloste homepage">
           <img src="/vstar.svg" alt="" width="18" height="18" />
         </a>
         <a class="pill-nav__link" id="about" href="/web-developer-brisbane/#services">About</a>
         <a class="pill-nav__link" id="work" href="/web-developer-brisbane/#work">Work</a>
         <a class="pill-nav__link" id="contact" href="/web-developer-brisbane/#contact">Contact</a>
       </nav>
-      <picture class="home-poster" aria-hidden="true">
-        <source media="(max-width: 640px) and (orientation: portrait)" srcset="/images/star-mobile.webp" />
-        <img src="/images/star-desktop.webp" alt="" fetchpriority="high" width="1440" height="900" />
-      </picture>
+      <div class="home-poster" aria-hidden="true">
+        <div class="bg-text">VELOSTE</div>
+        <img src="/images/star-poster.webp" alt="" fetchpriority="high" width="1280" height="800" />
+      </div>
       <button class="enable-scene" type="button" hidden>Explore in 3D</button>
       <div id="root"></div>
     </main>

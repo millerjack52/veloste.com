@@ -57,20 +57,6 @@
   background: transparent;
 }
 
-.bg-text {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  z-index: 0;
-  font-family: "Dream Orphans", sans-serif;
-  font-size: clamp(64px, 17vw, 500px);
-  color: #ffffff;
-  text-shadow: 0 0 22px rgba(255, 255, 255, 0.14);
-  transform: scale(1.8, 2.5);
-  opacity: calc(1 - var(--veloste-about-open));
-}
-
 .veloste-pane--left {
   opacity: var(--veloste-left-opacity);
 }

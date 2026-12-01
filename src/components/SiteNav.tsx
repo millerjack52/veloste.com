@@ -30,8 +30,13 @@ export default function SiteNav({ onOpenWork, onCloseWork, onPrefetchWork }: {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       if (!document.documentElement.classList.contains("scene-ready")) return;
       const link = event.target instanceof Element ? event.target.closest("a") : null;
-      if (!link || !["about", "work", "contact"].includes(link.id)) return;
+      if (!link || !["home", "about", "work", "contact"].includes(link.id)) return;
       event.preventDefault();
+      if (link.id === "home") {
+        onCloseWork();
+        window.dispatchEvent(new CustomEvent("veloste:setProgress", { detail: { p: 0, immediate: true } }));
+        return;
+      }
       const inWork = Boolean(nav.closest("dialog[open]"));
       if (inWork) onCloseWork();
       if (link.id === "work") {

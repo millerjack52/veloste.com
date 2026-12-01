@@ -276,8 +276,7 @@ export default function ContactPane({
               </p>
               <p className="contact-meta">
                 Serving businesses across Brisbane, Queensland. Email{" "}
-                <a href="mailto:contact@veloste.com">contact@veloste.com</a> or
-                call <a href="tel:+18255214542">+1 (825) 521-4542</a>.
+                <a href="mailto:contact@veloste.com">contact@veloste.com</a>.
               </p>
               <p className="contact-meta">
                 Prefer to scope it yourself first? Try the free{" "}
